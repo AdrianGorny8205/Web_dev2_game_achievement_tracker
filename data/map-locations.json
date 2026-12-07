@@ -1,0 +1,5 @@
+[
+  { "id": "loc-dirtmouth", "name": "Dirtmouth", "x": 45, "y": 10 },
+  { "id": "loc-crossroads", "name": "Forgotten Crossroads", "x": 45, "y": 35 },
+  { "id": "loc-greenpath", "name": "Greenpath", "x": 20, "y": 40 }
+]

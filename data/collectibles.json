@@ -1,0 +1,16 @@
+[
+  {
+    "id": "col-mask-shard-mawlek",
+    "name": "Mask Shard (Brooding Mawlek)",
+    "description": "Dropped after defeating the Brooding Mawlek. Four shards make a new mask.",
+    "category": "Mask Shards",
+    "locationId": "loc-crossroads"
+  },
+  {
+    "id": "col-wanderers-journal",
+    "name": "Wanderer's Journal",
+    "description": "A relic you can sell to Lemm in the City of Tears.",
+    "category": "Relics",
+    "locationId": "loc-greenpath"
+  }
+]

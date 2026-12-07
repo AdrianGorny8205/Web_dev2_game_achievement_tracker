@@ -1,0 +1,24 @@
+[
+  {
+    "id": "quest-false-knight",
+    "name": "Defeat the False Knight",
+    "description": "The first major boss, deep in the Forgotten Crossroads.",
+    "locationId": "loc-crossroads",
+    "steps": [
+      "Jump down the well in Dirtmouth",
+      "Explore the Forgotten Crossroads",
+      "Defeat the False Knight"
+    ]
+  },
+  {
+    "id": "quest-mothwing-cloak",
+    "name": "Get the Mothwing Cloak",
+    "description": "Defeat Hornet in Greenpath to earn the dash ability.",
+    "locationId": "loc-greenpath",
+    "steps": [
+      "Reach Greenpath",
+      "Defeat Hornet",
+      "Collect the Mothwing Cloak"
+    ]
+  }
+]
