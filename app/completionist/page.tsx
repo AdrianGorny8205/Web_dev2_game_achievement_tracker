@@ -1,12 +1,13 @@
 import Link from "next/link";
 
 const links = [
+    const links = [
     { href: "/completionist/grubs", label: "Grubs" },
     { href: "/completionist/upgrades", label: "upgrades" },
-    { href: "/completionist/wanders-journal", label: "Wander's Journal" },
-    { href: "/completionist/kings-idols", label: "Kings Idols" },
-    { href: "/completionist/hallownest-seals", label: "Halloweek Seals" },
-    { href: "/completionist/ancient-eggs", label: "Ancient Eggs" },
+    { href: "/completionist/wanders-journal", label: "Wanderer's Journal" },
+    { href: "/completionist/Kings-idols", label: "Kings Idols" },
+    { href: "/completionist/hallownest-seals", label: "Hallownest Seals" },
+    { href: "/completionist/Arcane-eggs", label: "Arcane Eggs" },
     {href: "/completionist/charms", label: "Charms" },
 
 ];
