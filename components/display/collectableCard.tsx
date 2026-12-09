@@ -26,7 +26,6 @@ const CollectableCard = ({ collectable }: CollectableCardProps) => {
                 {collectable.description}
             </p>
 
-            {/* Mark done, give up and notes */}
             <ObjectiveControls id={collectable.id} />
         </div>
     );
