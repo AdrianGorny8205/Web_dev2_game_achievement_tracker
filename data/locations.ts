@@ -18,4 +18,5 @@ export const locations = {
   cf: "Colosseum of Fools",
   wp: "White Palace",
   gh: "Godhome",
+  ks: "Queen's Gardens, White Palace",
 };

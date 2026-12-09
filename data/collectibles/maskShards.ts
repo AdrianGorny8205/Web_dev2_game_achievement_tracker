@@ -2,25 +2,25 @@ export const maskShards = [
   {
     id: 1,
     location: "dm",
-    description: "Purchased from Sly for 150 Geo.",
+    description: "Sold by Sly for 150 Geo.",
     imageLink: "images/mask-shards/01-04.png",
   },
   {
     id: 2,
     location: "dm",
-    description: "Purchased from Sly for 500 Geo.",
+    description: "Sold by Sly for 500 Geo.",
     imageLink: "images/mask-shards/01-04.png",
   },
   {
     id: 3,
     location: "dm",
-    description: "Purchased from Sly for 800 Geo. Requires Shopkeeper's Key.",
+    description: "Sold by Sly for 800 Geo. Requires Shopkeeper's Key.",
     imageLink: "images/mask-shards/01-04.png",
   },
   {
     id: 4,
     location: "dm",
-    description: "Purchased from Sly for 1500 Geo. Requires Shopkeeper's Key.",
+    description: "Sold by Sly for 1500 Geo. Requires Shopkeeper's Key.",
     imageLink: "images/mask-shards/01-04.png",
   },
   {
