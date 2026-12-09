@@ -2,12 +2,13 @@
 
 import { useSave } from "@/components/SaveProvider";
 import { getCollectibles, getQuests } from "@/lib/objectives";
-import { grubs } from "@/data/collectibles/grubs";
+import { collections, saveId } from "@/data/collections";
 
+// The checklist, then every completionist collection.
 const groups = [
   { name: "Quests", ids: getQuests().map((q) => q.id) },
   { name: "Collectibles", ids: getCollectibles().map((c) => c.id) },
-  { name: "Grubs", ids: grubs.map((g) => `grub-${g.id}`) },
+  ...collections.map((c) => ({ name: c.name, ids: c.items.map((item) => saveId(c, item)) })),
 ];
 
 export default function Home() {
@@ -24,7 +25,7 @@ export default function Home() {
   const percent = total === 0 ? 0 : Math.round((done / total) * 100);
 
   return (
-    <div className="mx-auto max-w-sm py-24 text-center">
+    <div className="mx-auto max-w-lg py-24 text-center">
       <h1 className="text-5xl font-semibold tracking-tight">VoidTracker</h1>
       <p className="mt-6 font-mono text-sm text-zinc-500">
         {done} / {total} · {percent}%
@@ -33,7 +34,7 @@ export default function Home() {
         <div className="h-px bg-zinc-100" style={{ width: `${percent}%` }} />
       </div>
 
-      <ul className="mt-6 flex justify-center gap-6 text-sm text-zinc-500">
+      <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-zinc-500">
         {counts.map((c) => (
           <li key={c.name}>
             {c.name} <span className="font-mono text-zinc-300">{c.done}/{c.total}</span>
