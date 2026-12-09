@@ -1,1 +1,38 @@
 
+"use client";
+
+import { grubs } from "@/data/collectibles/grubs";
+import CollectableCard from "@/components/display/collectableCard";
+import ProgressBar from "@/components/display/ProgressBar";
+import { useSave } from "@/components/SaveProvider";
+
+export default function Home() {
+    const { isDone } = useSave();
+    const totalGrubs = grubs.length;
+    const collectedGrubs = grubs.filter((item) =>
+        isDone(`grub-${item.id}`)
+    ).length;
+    return (
+        <div className="p-4">
+            <h1 className="text-2xl font-bold text-white mb-4">
+                Grubs Locations
+            </h1>
+            <ProgressBar
+                title="Grubs Collected"
+                completed={collectedGrubs}
+                total={totalGrubs}
+            />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
+                {grubs.map((item) => (
+                    <CollectableCard
+                        key={`grub-${item.id}`}
+                        collectable={{
+                            ...item,
+                            imageUrl: item.imageLink
+                        }}
+                    />
+                ))}
+            </div>
+        </div>
+    );
+}
