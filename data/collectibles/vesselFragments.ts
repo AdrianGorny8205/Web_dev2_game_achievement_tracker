@@ -2,13 +2,13 @@ export const vesselFragments = [
   {
     id: 1,
     location: "dm",
-    description: "Purchased from Sly for 550 Geo.",
+    description: "Sold by Sly for 550 Geo.",
     imageLink: "images/vessel-fragments/01-02.png",
   },
   {
     id: 2,
     location: "dm",
-    description: "Purchased from Sly for 900 Geo. Requires Shopkeeper's Key.",
+    description: "Sold by Sly for 900 Geo. Requires Shopkeeper's Key.",
     imageLink: "images/vessel-fragments/01-02.png",
   },
   {
