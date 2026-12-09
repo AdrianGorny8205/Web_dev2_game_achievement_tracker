@@ -1,4 +1,4 @@
-export const locations = {
+export const locations: Record<string, string> = {
   fc: "Forgotten Crossroads",
   hc: "Howling Cliffs",
   dm: "Dirtmouth",
