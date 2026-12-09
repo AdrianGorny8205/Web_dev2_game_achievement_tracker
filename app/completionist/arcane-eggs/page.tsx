@@ -32,7 +32,7 @@ export default function Home() {
                         key={`arcaneEgg-${item.id}`}
                         collectable={{
                             id: `arcaneEgg-${item.id}`,
-                            title: item.location,
+                            location: item.location,
                             description: item.description,
                             imageUrl: item.imageLink
                         }}

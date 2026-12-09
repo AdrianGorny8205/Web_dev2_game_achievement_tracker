@@ -35,7 +35,7 @@ export default function Home() {
                         key={`grub-${item.id}`}
                         collectable={{
                             id: `grub-${item.id}`,
-                            title: item.location,
+                            location: item.location,
                             description: item.description,
                             imageUrl: item.imageLink
                         }}

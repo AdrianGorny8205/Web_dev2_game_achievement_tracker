@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import CollectableCard from "@/components/display/collectableCard";
 import CollectibleTab from "@/components/display/collectibleTab";
 import { arcaneEggs } from "@/data/collectibles/arcaneEggs";
@@ -16,15 +17,46 @@ import { collectibleTypes } from "@/data/collectibleTypes";
 import { useSave } from "@/components/SaveProvider";
 import ProgressBar from "@/components/display/ProgressBar";
 
+interface collectibleObject {
+  id: number;
+  location: string;
+  description: string;
+  name: string;
+  imageLink: string;
+}
+
+// Keyed by the ids in collectibleTypes.
+const collectibleArrays: Record<string, collectibleObject[]> = {
+  arcaneEgg: arcaneEggs,
+  charmNotch: charmNotches,
+  charm: charms,
+  grub: grubs,
+  hallownestSeal: hallownestSeals,
+  kingsIdol: kingsIdols,
+  maskShard: maskShards,
+  paleOre: paleOre,
+  vesselFragment: vesselFragments,
+  wanderersJournal: wanderersJournals,
+};
+
+// Save ids are `${type id}-${item id}`, the same as each collection's own page.
+// Wanderer's Journals is the one page that saves with a different prefix.
+const savePrefix = (typeId: string) =>
+  typeId === "wanderersJournal" ? "wanderers-journals" : typeId;
+
 export default function Home() {
   const { isDone } = useSave();
+  const [currentCollectible, setCurrentCollectible] = useState(
+    collectibleTypes[0].id,
+  );
 
-  let currentCollectible = "arcane-egg";
-  let currentCollectibleArray = arcaneEggs;
-  let currentCollected = arcaneEggs.filter((item) =>
-    isDone(`arcane-egg-${item.id}`),
+  const currentCollectibleArray = collectibleArrays[currentCollectible];
+  const currentCollectibleName =
+    collectibleTypes.find((type) => type.id === currentCollectible)?.name ?? "";
+  const prefix = savePrefix(currentCollectible);
+  const currentCollected = currentCollectibleArray.filter((item) =>
+    isDone(`${prefix}-${item.id}`),
   ).length;
-  let currentCollectibleName = "Arcane Eggs";
 
   return (
     <div>
@@ -35,6 +67,8 @@ export default function Home() {
             id={item.id}
             name={item.name}
             imageLink={item.imageLink}
+            selected={item.id === currentCollectible}
+            onSelect={setCurrentCollectible}
           />
         ))}
       </div>
@@ -48,13 +82,13 @@ export default function Home() {
       <div id="cards-container">
         {currentCollectibleArray.map((item) => (
           <CollectableCard
-            key={`${currentCollectible}-${item.id}`}
+            key={`${prefix}-${item.id}`}
             collectable={{
-              id: `${currentCollectible}-${item.id}`,
-              title: "",
+              id: `${prefix}-${item.id}`,
+              title: item.name,
               description: item.description,
               imageUrl: item.imageLink,
-              location: "",
+              location: item.location,
             }}
           />
         ))}
