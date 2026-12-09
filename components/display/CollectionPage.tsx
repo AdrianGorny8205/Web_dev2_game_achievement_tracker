@@ -28,7 +28,7 @@ export default function CollectionPage({ slug }: { slug: string }) {
             key={saveId(collection, item)}
             collectable={{
               id: saveId(collection, item),
-              title: item.location,
+              title: item.name ?? item.location,
               description: item.description,
               imageUrl: item.imageLink,
             }}

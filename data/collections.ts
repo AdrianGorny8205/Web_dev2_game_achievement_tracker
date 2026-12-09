@@ -2,6 +2,7 @@
 // page and the home page progress all read from here, so a new collection only needs a line below.
 import { grubs } from "./collectibles/grubs";
 import { charms } from "./collectibles/charms";
+import { charmNotches } from "./collectibles/charmNotches";
 import { maskShards } from "./collectibles/maskShards";
 import { vesselFragments } from "./collectibles/vesselFragments";
 import { paleOre } from "./collectibles/paleOre";
@@ -15,6 +16,8 @@ export type CollectionItem = {
   location: string;
   description: string;
   imageLink: string;
+  /** Optional. Shown as the card's title instead of the location (charms use this). */
+  name?: string;
 };
 
 export type Collection = {
@@ -29,6 +32,7 @@ export type Collection = {
 export const collections: Collection[] = [
   { name: "Grubs", slug: "grubs", idPrefix: "grub", items: grubs },
   { name: "Charms", slug: "charms", idPrefix: "charm", items: charms },
+  { name: "Charm Notches", slug: "charm-notches", idPrefix: "charmNotch", items: charmNotches },
   { name: "Mask Shards", slug: "mask-shards", idPrefix: "maskShard", items: maskShards },
   { name: "Vessel Fragments", slug: "vessel-fragments", idPrefix: "vesselFragment", items: vesselFragments },
   { name: "Pale Ore", slug: "pale-ore", idPrefix: "paleOre", items: paleOre },

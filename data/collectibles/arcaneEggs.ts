@@ -2,7 +2,7 @@ export const arcaneEggs = [
   {
     id: 1,
     location: "ta",
-    description: "Below the room with the Lifeblood Core.",
+    description: "Below the room where Lifeblood Core is found.",
     imageLink: "/images/arcane-eggs/01.png",
   },
   {
