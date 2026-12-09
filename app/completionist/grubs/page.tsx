@@ -7,11 +7,13 @@ import ProgressBar from "@/components/display/ProgressBar";
 import { useSave } from "@/components/SaveProvider";
 
 export default function Home() {
-    const { isDone } = useSave();
+    const { isDone, isGivenUp } = useSave();
 
-    const totalGrubs = grubs.length;
+    // Given-up grubs aren't tracked, so they don't count toward the total.
+    const trackedGrubs = grubs.filter((item) => !isGivenUp(`grub-${item.id}`));
+    const totalGrubs = trackedGrubs.length;
 
-    const collectedGrubs = grubs.filter((item) =>
+    const collectedGrubs = trackedGrubs.filter((item) =>
         isDone(`grub-${item.id}`)
     ).length;
 
