@@ -7,6 +7,7 @@ const links = [
     { href: "/completionist/kings-idols", label: "Kings Idols" },
     { href: "/completionist/hallownest-seals", label: "Halloweek Seals" },
     { href: "/completionist/ancient-eggs", label: "Ancient Eggs" },
+    {href: "/completionist/charms", label: "Charms" },
 
 ];
 
@@ -32,6 +33,9 @@ export default function Home() {
             </Link>
             <Link href={links[5].href} className="text-lg text-zinc-500">
                 {links[5].label}
+            </Link>
+            <Link href={links[6].href} className="text-lg text-zinc-500">
+                {links[6].label}
             </Link>
 
         </div>
