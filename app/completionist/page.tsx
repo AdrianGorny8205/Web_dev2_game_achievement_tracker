@@ -1,40 +1,64 @@
-import Link from "next/link";
+"use client";
 
-const links = [
-  { href: "/completionist/grubs", label: "Grubs" },
-  { href: "/completionist/upgrades", label: "upgrades" },
-  { href: "/completionist/wanders-journal", label: "Wanderer's Journal" },
-  { href: "/completionist/Kings-idols", label: "Kings Idols" },
-  { href: "/completionist/hallownest-seals", label: "Hallownest Seals" },
-  { href: "/completionist/Arcane-eggs", label: "Arcane Eggs" },
-  { href: "/completionist/charms", label: "Charms" },
-];
+import CollectableCard from "@/components/display/collectableCard";
+import CollectibleTab from "@/components/display/collectibleTab";
+import { arcaneEggs } from "@/data/collectibles/arcaneEggs";
+import { charmNotches } from "@/data/collectibles/charmNotches";
+import { charms } from "@/data/collectibles/charms";
+import { grubs } from "@/data/collectibles/grubs";
+import { hallownestSeals } from "@/data/collectibles/hallownestSeals";
+import { kingsIdols } from "@/data/collectibles/kingsIdols";
+import { maskShards } from "@/data/collectibles/maskShards";
+import { paleOre } from "@/data/collectibles/paleOre";
+import { vesselFragments } from "@/data/collectibles/vesselFragments";
+import { wanderersJournals } from "@/data/collectibles/wanderersJournals";
+import { collectibleTypes } from "@/data/collectibleTypes";
+import { useSave } from "@/components/SaveProvider";
+import ProgressBar from "@/components/display/ProgressBar";
 
 export default function Home() {
-  return (
-    <div className="p-4 flex flex-col gap-4">
-      <Link href={links[0].href} className="text-lg text-zinc-500">
-        {links[0].label}
-      </Link>
+  const { isDone } = useSave();
 
-      <Link href={links[1].href} className="text-lg text-zinc-500">
-        {links[1].label}
-      </Link>
-      <Link href={links[2].href} className="text-lg text-zinc-500">
-        {links[2].label}
-      </Link>
-      <Link href={links[3].href} className="text-lg text-zinc-500">
-        {links[3].label}
-      </Link>
-      <Link href={links[4].href} className="text-lg text-zinc-500">
-        {links[4].label}
-      </Link>
-      <Link href={links[5].href} className="text-lg text-zinc-500">
-        {links[5].label}
-      </Link>
-      <Link href={links[6].href} className="text-lg text-zinc-500">
-        {links[6].label}
-      </Link>
+  let currentCollectible = "arcane-egg";
+  let currentCollectibleArray = arcaneEggs;
+  let currentCollected = arcaneEggs.filter((item) =>
+    isDone(`arcane-egg-${item.id}`),
+  ).length;
+  let currentCollectibleName = "Arcane Eggs";
+
+  return (
+    <div>
+      <div className="flex flex-row flex-nowrap" id="tabs-container">
+        {collectibleTypes.map((item) => (
+          <CollectibleTab
+            key={item.id}
+            id={item.id}
+            name={item.name}
+            imageLink={item.imageLink}
+          />
+        ))}
+      </div>
+
+      <ProgressBar
+        title={`${currentCollectibleName} collected:`}
+        completed={currentCollected}
+        total={currentCollectibleArray.length}
+      />
+
+      <div id="cards-container">
+        {currentCollectibleArray.map((item) => (
+          <CollectableCard
+            key={`${currentCollectible}-${item.id}`}
+            collectable={{
+              id: `${currentCollectible}-${item.id}`,
+              title: "",
+              description: item.description,
+              imageUrl: item.imageLink,
+              location: "",
+            }}
+          />
+        ))}
+      </div>
     </div>
   );
 }
