@@ -23,7 +23,15 @@ export default function ChecklistPage() {
       {items.map((item) => (
         <div key={item.id} className="rounded-lg bg-zinc-900 p-4">
           <h2 className="font-semibold">{item.name}</h2>
+          {"category" in item && <p className="text-xs text-zinc-500">{item.category}</p>}
           <p className="mb-3 text-sm text-zinc-400">{item.description}</p>
+          {"steps" in item && (
+            <ol className="mb-3 list-decimal pl-5 text-sm text-zinc-500">
+              {item.steps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          )}
           <ObjectiveControls id={item.id} />
         </div>
       ))}

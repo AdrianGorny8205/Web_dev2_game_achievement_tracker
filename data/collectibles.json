@@ -12,5 +12,40 @@
     "description": "A relic you can sell to Lemm in the City of Tears.",
     "category": "Relics",
     "locationId": "loc-greenpath"
+  },
+  {
+    "id": "col-city-crest",
+    "name": "City Crest",
+    "description": "Dropped by the False Knight. Opens the gate to the City of Tears.",
+    "category": "Keys",
+    "locationId": "loc-crossroads"
+  },
+  {
+    "id": "col-shopkeepers-key",
+    "name": "Shopkeeper's Key",
+    "description": "Found in Crystal Peak. Give it to Sly to unlock more items in his shop.",
+    "category": "Keys",
+    "locationId": "loc-crystal-peak"
+  },
+  {
+    "id": "col-love-key",
+    "name": "Love Key",
+    "description": "Found in Queen's Gardens. Opens the Tower of Love in the City of Tears.",
+    "category": "Keys",
+    "locationId": "loc-queens-gardens"
+  },
+  {
+    "id": "col-tram-pass",
+    "name": "Tram Pass",
+    "description": "Found in Deepnest. Lets you ride the trams between areas.",
+    "category": "Keys",
+    "locationId": "loc-deepnest"
+  },
+  {
+    "id": "col-kings-brand",
+    "name": "King's Brand",
+    "description": "Found in Kingdom's Edge after the second fight with Hornet.",
+    "category": "Keys",
+    "locationId": "loc-kingdoms-edge"
   }
 ]

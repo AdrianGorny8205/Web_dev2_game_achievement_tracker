@@ -2,13 +2,25 @@
 
 import { useSave } from "@/components/SaveProvider";
 import { getCollectibles, getQuests } from "@/lib/objectives";
-import { collections, saveId } from "@/data/collections";
+import { grubs } from "@/data/collectibles/grubs";
+import { charms } from "@/data/collectibles/charms";
+import { wanderersJournals } from "@/data/collectibles/wanderersJournals";
+import { kingsIdols } from "@/data/collectibles/kingsIdols";
+import { hallownestSeals } from "@/data/collectibles/hallownestSeals";
+import { arcaneEggs } from "@/data/collectibles/arcaneEggs";
 
-// The checklist, then every completionist collection.
+// The ids here must match the ones each completionist page saves with.
+const ids = (items: { id: number }[], prefix: string) => items.map((item) => `${prefix}-${item.id}`);
+
 const groups = [
   { name: "Quests", ids: getQuests().map((q) => q.id) },
   { name: "Collectibles", ids: getCollectibles().map((c) => c.id) },
-  ...collections.map((c) => ({ name: c.name, ids: c.items.map((item) => saveId(c, item)) })),
+  { name: "Grubs", ids: ids(grubs, "grub") },
+  { name: "Charms", ids: ids(charms, "charm") },
+  { name: "Wanderer's Journals", ids: ids(wanderersJournals, "wanderers-journals") },
+  { name: "King's Idols", ids: ids(kingsIdols, "kingsIdol") },
+  { name: "Hallownest Seals", ids: ids(hallownestSeals, "hallownestSeal") },
+  { name: "Arcane Eggs", ids: ids(arcaneEggs, "arcaneEgg") },
 ];
 
 export default function Home() {

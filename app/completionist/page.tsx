@@ -1,15 +1,36 @@
 import Link from "next/link";
-import { collections } from "@/data/collections";
 
-// One link per collection in data/collections.ts.
-export default function CompletionistPage() {
-    return (
-        <div className="p-4 flex flex-col gap-4">
-            {collections.map((c) => (
-                <Link key={c.slug} href={`/completionist/${c.slug}`} className="text-lg text-zinc-500 hover:text-zinc-300">
-                    {c.name}
-                </Link>
-            ))}
-        </div>
-    );
+const links = [
+  { href: "/completionist/grubs", label: "Grubs" },
+  { href: "/completionist/wanderers-journals", label: "Wanderer's Journal" },
+  { href: "/completionist/kings-idols", label: "Kings Idols" },
+  { href: "/completionist/hallownest-seals", label: "Hallownest Seals" },
+  { href: "/completionist/arcane-eggs", label: "Arcane Eggs" },
+  { href: "/completionist/charms", label: "Charms" },
+];
+
+export default function Home() {
+  return (
+    <div className="p-4 flex flex-col gap-4">
+      <Link href={links[0].href} className="text-lg text-zinc-500">
+        {links[0].label}
+      </Link>
+
+      <Link href={links[1].href} className="text-lg text-zinc-500">
+        {links[1].label}
+      </Link>
+      <Link href={links[2].href} className="text-lg text-zinc-500">
+        {links[2].label}
+      </Link>
+      <Link href={links[3].href} className="text-lg text-zinc-500">
+        {links[3].label}
+      </Link>
+      <Link href={links[4].href} className="text-lg text-zinc-500">
+        {links[4].label}
+      </Link>
+      <Link href={links[5].href} className="text-lg text-zinc-500">
+        {links[5].label}
+      </Link>
+    </div>
+  );
 }

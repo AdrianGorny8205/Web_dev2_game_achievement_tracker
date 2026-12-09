@@ -21,12 +21,16 @@ const NavBar = () => {
         <Link href="/" className="font-semibold tracking-tight">
           VoidTracker
         </Link>
-        <nav className="flex items-center gap-6 text-sm">
+        <nav className="flex items-center gap-4 text-sm">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={isActive(link.href) ? "text-zinc-100" : "text-zinc-500 hover:text-zinc-300"}
+              className={`rounded-md border px-4 py-1.5 ${
+                isActive(link.href)
+                  ? "border-zinc-500 text-zinc-100"
+                  : "border-zinc-800 text-zinc-500 hover:border-zinc-600 hover:text-zinc-300"
+              }`}
             >
               {link.label}
             </Link>

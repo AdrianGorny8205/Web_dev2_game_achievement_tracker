@@ -20,5 +20,116 @@
       "Defeat Hornet",
       "Collect the Mothwing Cloak"
     ]
+  },
+  {
+    "id": "quest-vengeful-spirit",
+    "name": "Get Vengeful Spirit",
+    "description": "Your first spell, given by the Snail Shaman in the Ancestral Mound.",
+    "locationId": "loc-crossroads",
+    "steps": [
+      "Find the Ancestral Mound in the Forgotten Crossroads",
+      "Talk to the Snail Shaman",
+      "Learn Vengeful Spirit"
+    ]
+  },
+  {
+    "id": "quest-mantis-claw",
+    "name": "Get the Mantis Claw",
+    "description": "Lets you cling to and jump off walls. Found in the Mantis Village.",
+    "locationId": "loc-fungal-wastes",
+    "steps": [
+      "Reach the Fungal Wastes",
+      "Head down into the Mantis Village",
+      "Collect the Mantis Claw"
+    ]
+  },
+  {
+    "id": "quest-lumafly-lantern",
+    "name": "Buy the Lumafly Lantern",
+    "description": "Lights up dark areas like Crystal Peak. Sold by Sly in Dirtmouth.",
+    "locationId": "loc-dirtmouth",
+    "steps": [
+      "Rescue Sly in the Forgotten Crossroads",
+      "Save up 1800 Geo",
+      "Buy the Lumafly Lantern from Sly"
+    ]
+  },
+  {
+    "id": "quest-soul-master",
+    "name": "Defeat the Soul Master",
+    "description": "The boss of the Soul Sanctum. Rewards the Desolate Dive spell.",
+    "locationId": "loc-city-of-tears",
+    "steps": [
+      "Enter the City of Tears",
+      "Climb through the Soul Sanctum",
+      "Defeat the Soul Master",
+      "Learn Desolate Dive"
+    ]
+  },
+  {
+    "id": "quest-crystal-heart",
+    "name": "Get the Crystal Heart",
+    "description": "A super dash that launches you across long gaps.",
+    "locationId": "loc-crystal-peak",
+    "steps": [
+      "Enter Crystal Peak",
+      "Work your way through the mines",
+      "Collect the Crystal Heart"
+    ]
+  },
+  {
+    "id": "quest-monarch-wings",
+    "name": "Get the Monarch Wings",
+    "description": "Gives you a double jump. Guarded by the Broken Vessel in the Ancient Basin.",
+    "locationId": "loc-ancient-basin",
+    "steps": [
+      "Reach the Ancient Basin",
+      "Defeat the Broken Vessel",
+      "Collect the Monarch Wings"
+    ]
+  },
+  {
+    "id": "quest-ismas-tear",
+    "name": "Get Isma's Tear",
+    "description": "Lets you swim through acid without taking damage.",
+    "locationId": "loc-royal-waterways",
+    "steps": [
+      "Reach the Royal Waterways",
+      "Find Isma's Grove",
+      "Collect Isma's Tear"
+    ]
+  },
+  {
+    "id": "quest-dream-nail",
+    "name": "Get the Dream Nail",
+    "description": "Lets you read thoughts and enter dreams. Found in the Resting Grounds.",
+    "locationId": "loc-resting-grounds",
+    "steps": [
+      "Reach the Resting Grounds",
+      "Enter the dream at the end of the area",
+      "Wake up with the Dream Nail"
+    ]
+  },
+  {
+    "id": "quest-dreamers",
+    "name": "Defeat the Three Dreamers",
+    "description": "Break the seals on the Black Egg Temple by finding all three Dreamers.",
+    "locationId": "loc-crossroads",
+    "steps": [
+      "Find Monomon in the Teacher's Archives (Fog Canyon)",
+      "Find Lurien in the Watcher's Spire (City of Tears)",
+      "Find Herrah in the Distant Village (Deepnest)"
+    ]
+  },
+  {
+    "id": "quest-hollow-knight",
+    "name": "Defeat the Hollow Knight",
+    "description": "The final boss, sealed inside the Black Egg Temple.",
+    "locationId": "loc-crossroads",
+    "steps": [
+      "Defeat all three Dreamers",
+      "Enter the Black Egg Temple",
+      "Defeat the Hollow Knight"
+    ]
   }
 ]
