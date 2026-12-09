@@ -1,3 +1,5 @@
+import { useSave } from "../SaveProvider";
+
 interface CollectableCardProps {
     collectable: {
         id: number;
@@ -8,6 +10,8 @@ interface CollectableCardProps {
 }
 
 const CollectableCard = ({ collectable }: CollectableCardProps) => {
+
+    const { isDone, toggleDone } = useSave();
     return (
         <div className="flex flex-col items-center justify-center p-4 bg-gray-800 rounded-lg shadow-md">
             <h2 className="text-lg font-semibold text-white mb-2">
@@ -23,6 +27,13 @@ const CollectableCard = ({ collectable }: CollectableCardProps) => {
             <p className="text-sm text-gray-300 mb-4">
                 {collectable.description}
             </p>
+            <button
+                onClick={() => toggleDone(`grub-${collectable.id}`)}
+                className={`px-4 py-2 rounded ${isDone(`grub-${collectable.id}`) ? "bg-green-500 text-white" : "bg-gray-600 text-gray-300"
+                    }`}
+            >
+                {isDone(`grub-${collectable.id}`) ? "Collected" : "Not Collected"}
+            </button>
         </div>
     );
 };
