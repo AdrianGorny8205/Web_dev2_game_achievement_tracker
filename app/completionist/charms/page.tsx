@@ -1,9 +1,9 @@
 "use client";
 
 import { charms } from "@/data/collectibles/charms";
-import CollectableCard from "@/components/display/collectableCard";
 import ProgressBar from "@/components/display/ProgressBar";
 import { useSave } from "@/components/SaveProvider";
+import NoImageCard from "@/components/display/NoImageCard";
 
 export default function Home() {
     const { isDone } = useSave();
@@ -28,13 +28,12 @@ export default function Home() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
                 {charms.map((item) => (
-                    <CollectableCard
+                    <NoImageCard
                         key={`charm-${item.id}`}
                         collectable={{
                             id: `charm-${item.id}`,
                             title: item.location,
                             description: item.description,
-                            imageUrl: item.imageLink
                         }}
                     />
                 ))}
