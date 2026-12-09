@@ -1,37 +1,39 @@
-"use client";
+import Link from "next/link";
 
-import { grubs } from "@/data/collectibles/grubs";
-import CollectableCard from "@/components/display/collectableCard";
-import ProgressBar from "@/components/display/ProgressBar";
-import { useSave } from "@/components/SaveProvider";
+const links = [
+    { href: "/completionist/grubs", label: "Grubs" },
+    { href: "/completionist/upgrades", label: "upgrades" },
+    { href: "/completionist/wanders-journal", label: "Wander's Journal" },
+    { href: "/completionist/kings-idols", label: "Kings Idols" },
+    { href: "/completionist/hallownest-seals", label: "Halloweek Seals" },
+    { href: "/completionist/ancient-eggs", label: "Ancient Eggs" },
+
+];
 
 export default function Home() {
-    const { isDone } = useSave();
-    const totalGrubs = grubs.length;
-    const collectedGrubs = grubs.filter((item) =>
-        isDone(`grub-${item.id}`)
-    ).length;
     return (
-        <div className="p-4">
-            <h1 className="text-2xl font-bold text-white mb-4">
-                Grubs Locations
-            </h1>
-            <ProgressBar
-                title="Grubs Collected"
-                completed={collectedGrubs}
-                total={totalGrubs}
-            />
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
-                {grubs.map((item) => (
-                    <CollectableCard
-                        key={`grub-${item.id}`}
-                        collectable={{
-                            ...item,
-                            imageUrl: item.imageLink
-                        }}
-                    />
-                ))}
-            </div>
+        <div className="p-4 flex flex-col gap-4">
+
+            <Link href={links[0].href} className="text-lg text-zinc-500">
+                {links[0].label}
+            </Link>
+
+            <Link href={links[1].href} className="text-lg text-zinc-500">
+                {links[1].label}
+            </Link>
+            <Link href={links[2].href} className="text-lg text-zinc-500">
+                {links[2].label}
+            </Link>
+            <Link href={links[3].href} className="text-lg text-zinc-500">
+                {links[3].label}
+            </Link>
+            <Link href={links[4].href} className="text-lg text-zinc-500">
+                {links[4].label}
+            </Link>
+            <Link href={links[5].href} className="text-lg text-zinc-500">
+                {links[5].label}
+            </Link>
+
         </div>
     );
 }
